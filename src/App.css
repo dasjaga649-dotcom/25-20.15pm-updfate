@@ -1301,6 +1301,30 @@
           scroll-behavior: smooth;
         }
 
+        /* Minimal page scrollbar styling */
+        ::-webkit-scrollbar {
+          width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+          background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+          background: #e2e8f0;
+          border-radius: 2px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+          background: #cbd5e1;
+        }
+
+        /* Firefox minimal scrollbar */
+        * {
+          scrollbar-width: thin;
+          scrollbar-color: #e2e8f0 transparent;
+        }
+
         /* Enhanced focus states for accessibility */
         .suggestion-button:focus {
           outline: 2px solid #4f46e5;
