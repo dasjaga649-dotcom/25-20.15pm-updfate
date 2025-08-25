@@ -26,7 +26,9 @@
           position: relative;
           z-index: 10; /* Below search bar but above other content */
           overflow-y: auto;
-          min-height: calc(100vh - 120px); /* Ensure proper height calculation */
+          max-height: calc(100vh - 140px); /* Ensure it doesn't overlap with fixed search bar */
+          scroll-behavior: smooth;
+          scroll-padding-bottom: 2rem; /* Add padding for better scroll experience */
         }
 
         /* Main chat history container */
