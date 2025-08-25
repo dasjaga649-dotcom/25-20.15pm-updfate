@@ -166,24 +166,15 @@ function App() {
   const [chatSearchEntering, setChatSearchEntering] = useState(false);
   const chatHistoryRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom when new messages are added
+  // Auto-scroll to bottom when new messages are added (using page scroll)
   useEffect(() => {
     if (currentPage === 'chat') {
       const scrollToBottom = () => {
-        // Use ref for more reliable access to chat container
-        if (chatHistoryRef.current) {
-          // Scroll the chat container to the bottom
-          chatHistoryRef.current.scrollTo({
-            top: chatHistoryRef.current.scrollHeight,
-            behavior: 'smooth'
-          });
-        } else {
-          // Fallback to window scroll
-          window.scrollTo({
-            top: document.body.scrollHeight,
-            behavior: 'smooth'
-          });
-        }
+        // Always use window scroll since we removed container scrolling
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: 'smooth'
+        });
       };
 
       // Immediate scroll for instant feedback
@@ -202,12 +193,10 @@ function App() {
   useEffect(() => {
     if (currentPage === 'chat' && isLoading) {
       const scrollToBottom = () => {
-        if (chatHistoryRef.current) {
-          chatHistoryRef.current.scrollTo({
-            top: chatHistoryRef.current.scrollHeight,
-            behavior: 'smooth'
-          });
-        }
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: 'smooth'
+        });
       };
       setTimeout(scrollToBottom, 100);
     }
@@ -843,7 +832,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
                 className={`nav-button ${activeNavItem === 'Chat' ? 'active' : ''}`}
                 onClick={() => handleNavClick('Chat')}
               >
-                �� Chat
+                💬 Chat
               </button>
             </nav>
           </div>
