@@ -170,12 +170,11 @@ function App() {
   useEffect(() => {
     if (currentPage === 'chat') {
       const scrollToBottom = () => {
-        // Try to find the chat history container first
-        const chatContainer = document.getElementById('chat-history');
-        if (chatContainer) {
-          // Scroll the chat container instead of the whole window
-          chatContainer.scrollTo({
-            top: chatContainer.scrollHeight,
+        // Use ref for more reliable access to chat container
+        if (chatHistoryRef.current) {
+          // Scroll the chat container to the bottom
+          chatHistoryRef.current.scrollTo({
+            top: chatHistoryRef.current.scrollHeight,
             behavior: 'smooth'
           });
         } else {
@@ -193,10 +192,26 @@ function App() {
       // Additional delayed scroll to ensure DOM is fully updated
       setTimeout(scrollToBottom, 100);
 
-      // Extra scroll for typewriter effect completion
+      // Extra scroll for typewriter effect completion and new thoughts
       setTimeout(scrollToBottom, 500);
+      setTimeout(scrollToBottom, 1000); // For longer typewriter content
     }
   }, [messages, currentPage]);
+
+  // Additional auto-scroll for loading state changes
+  useEffect(() => {
+    if (currentPage === 'chat' && isLoading) {
+      const scrollToBottom = () => {
+        if (chatHistoryRef.current) {
+          chatHistoryRef.current.scrollTo({
+            top: chatHistoryRef.current.scrollHeight,
+            behavior: 'smooth'
+          });
+        }
+      };
+      setTimeout(scrollToBottom, 100);
+    }
+  }, [isLoading, currentPage]);
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -828,7 +843,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
                 className={`nav-button ${activeNavItem === 'Chat' ? 'active' : ''}`}
                 onClick={() => handleNavClick('Chat')}
               >
-                💬 Chat
+                �� Chat
               </button>
             </nav>
           </div>
@@ -953,7 +968,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
       </header>
 
       {/* Chat History Panel */}
-      <div id="chat-history" className="chat-history-container">
+      <div id="chat-history" className="chat-history-container" ref={chatHistoryRef}>
         {messages.map((message) => (
           <div key={message.id} className="mb-1">
             {message.isUser ? (
