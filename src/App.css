@@ -1230,8 +1230,7 @@
             width: 90%;
             padding-left: 0.5rem;
             padding-right: 0.5rem;
-            max-height: calc(100vh - 160px); /* Adjust for mobile viewport */
-            padding-bottom: 6rem; /* Reduced for mobile */
+            padding-bottom: 2rem; /* Use page scroll, no need for large bottom padding */
           }
 
           .chat-search-form {
