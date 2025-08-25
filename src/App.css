@@ -13,7 +13,7 @@
         .chat-history-container {
           flex-grow: 1;
           padding-top: 2rem;
-          padding-bottom: 6rem; /* Add bottom padding to prevent overlap with search bar */
+          padding-bottom: 8rem; /* Increased bottom padding to prevent overlap with fixed search bar */
           display: flex;
           flex-direction: column;
           gap: 1.5rem;
@@ -25,6 +25,8 @@
           font-size: 0.875rem;
           position: relative;
           z-index: 10; /* Below search bar but above other content */
+          overflow-y: auto;
+          min-height: calc(100vh - 120px); /* Ensure proper height calculation */
         }
 
         /* Main chat history container */
