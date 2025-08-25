@@ -674,20 +674,20 @@
         }
 
         .question-cards-scroll::-webkit-scrollbar {
-          height: 3px;
+          height: 4px;
         }
 
         .question-cards-scroll::-webkit-scrollbar-track {
-          background: transparent;
+          background: #e5e7eb;
         }
 
         .question-cards-scroll::-webkit-scrollbar-thumb {
-          background: #e2e8f0;
-          border-radius: 2px;
+          background: #9ca3af;
+          border-radius: 10px;
         }
 
         .question-cards-scroll::-webkit-scrollbar-thumb:hover {
-          background: #cbd5e1;
+          background: #6b7280;
         }
 
         .question-card-horizontal {
