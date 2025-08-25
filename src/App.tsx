@@ -169,13 +169,31 @@ function App() {
   useEffect(() => {
     if (currentPage === 'chat') {
       const scrollToBottom = () => {
-        window.scrollTo({
-          top: document.body.scrollHeight,
-          behavior: 'smooth'
-        });
+        // Try to find the chat history container first
+        const chatContainer = document.getElementById('chat-history');
+        if (chatContainer) {
+          // Scroll the chat container instead of the whole window
+          chatContainer.scrollTo({
+            top: chatContainer.scrollHeight,
+            behavior: 'smooth'
+          });
+        } else {
+          // Fallback to window scroll
+          window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
+          });
+        }
       };
-      // Small delay to ensure DOM is updated
+
+      // Immediate scroll for instant feedback
+      scrollToBottom();
+
+      // Additional delayed scroll to ensure DOM is fully updated
       setTimeout(scrollToBottom, 100);
+
+      // Extra scroll for typewriter effect completion
+      setTimeout(scrollToBottom, 500);
     }
   }, [messages, currentPage]);
 
