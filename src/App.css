@@ -13,7 +13,7 @@
         .chat-history-container {
           flex-grow: 1;
           padding-top: 2rem;
-          padding-bottom: 8rem; /* Increased bottom padding to prevent overlap with fixed search bar */
+          padding-bottom: 2rem; /* Normal bottom padding for page scroll */
           display: flex;
           flex-direction: column;
           gap: 1.5rem;
@@ -24,11 +24,8 @@
           padding-right: 1rem;
           font-size: 0.875rem;
           position: relative;
-          z-index: 10; /* Below search bar but above other content */
-          overflow-y: auto;
-          max-height: calc(100vh - 140px); /* Ensure it doesn't overlap with fixed search bar */
-          scroll-behavior: smooth;
-          scroll-padding-bottom: 2rem; /* Add padding for better scroll experience */
+          z-index: 10;
+          /* Removed overflow-y and max-height to use page scroll */
         }
 
         /* Main chat history container */
@@ -869,17 +866,16 @@
           display: flex;
           justify-content: center;
           width: 100%;
-          position: fixed;
+          position: sticky;
           bottom: 0;
-          left: 0;
-          right: 0;
-          z-index: 30; /* Higher than chat messages to stay on top */
-          background: rgba(255, 255, 255, 0.85);
+          z-index: 30;
+          background: rgba(255, 255, 255, 0.95);
           backdrop-filter: blur(20px);
           -webkit-backdrop-filter: blur(20px);
           border-top: 1px solid rgba(229, 231, 235, 0.3);
           padding: 1rem 0;
           box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.05);
+          margin-top: 2rem;
         }
 
         .chat-search-form {
