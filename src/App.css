@@ -1234,6 +1234,8 @@
             width: 90%;
             padding-left: 0.5rem;
             padding-right: 0.5rem;
+            max-height: calc(100vh - 160px); /* Adjust for mobile viewport */
+            padding-bottom: 6rem; /* Reduced for mobile */
           }
 
           .chat-search-form {
@@ -1248,13 +1250,24 @@
           .chat-menu-button-inside {
             right: 2.25rem;
           }
-          
+
           .card-carousel-item {
             min-width: 12rem;
           }
-          
+
           .prose {
             font-size: 0.875rem;
+          }
+
+          /* Adjust fixed search bar for mobile */
+          .chat-search-container {
+            padding: 0.75rem 0;
+          }
+
+          .chat-send-button,
+          .search-send-button {
+            width: 2.25rem;
+            height: 2.25rem;
           }
         }
 
