@@ -13,7 +13,7 @@
         .chat-history-container {
           flex-grow: 1;
           padding-top: 2rem;
-          padding-bottom: 6rem; /* Add bottom padding to prevent overlap with search bar */
+          padding-bottom: 2rem; /* Normal bottom padding for page scroll */
           display: flex;
           flex-direction: column;
           gap: 1.5rem;
@@ -24,7 +24,8 @@
           padding-right: 1rem;
           font-size: 0.875rem;
           position: relative;
-          z-index: 10; /* Below search bar but above other content */
+          z-index: 10;
+          /* Removed overflow-y and max-height to use page scroll */
         }
 
         /* Main chat history container */
@@ -673,20 +674,20 @@
         }
 
         .question-cards-scroll::-webkit-scrollbar {
-          height: 3px;
+          height: 4px;
         }
 
         .question-cards-scroll::-webkit-scrollbar-track {
-          background: transparent;
+          background: #e5e7eb;
         }
 
         .question-cards-scroll::-webkit-scrollbar-thumb {
-          background: #e2e8f0;
-          border-radius: 2px;
+          background: #9ca3af;
+          border-radius: 10px;
         }
 
         .question-cards-scroll::-webkit-scrollbar-thumb:hover {
-          background: #cbd5e1;
+          background: #6b7280;
         }
 
         .question-card-horizontal {
@@ -791,7 +792,7 @@
           position: absolute;
           right: 0.25rem;
           top: 50%;
-          transform: translateY(-50%);
+          transform: translateY(-50%) translateZ(0);
           background: #2563eb;
           color: white;
           border: none;
@@ -803,17 +804,19 @@
           justify-content: center;
           cursor: pointer;
           transition: all 0.2s ease-in-out;
+          z-index: 15;
+          will-change: transform;
         }
 
         .search-send-button:hover:not(:disabled) {
           background: #1d4ed8;
-          transform: translateY(-50%) scale(1.1);
+          transform: translateY(-50%) translateZ(0) scale(1.1);
         }
 
         .search-send-button:disabled {
           background: #9ca3af;
           cursor: not-allowed;
-          transform: translateY(-50%);
+          transform: translateY(-50%) translateZ(0);
         }
 
         .search-send-button.searching {
@@ -863,8 +866,16 @@
           display: flex;
           justify-content: center;
           width: 100%;
-          position: relative;
-          z-index: 20; /* Higher than chat messages to stay on top */
+          position: sticky;
+          bottom: 0;
+          z-index: 30;
+          background: rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border-top: 1px solid rgba(229, 231, 235, 0.3);
+          padding: 1rem 0;
+          box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.05);
+          margin-top: 2rem;
         }
 
         .chat-search-form {
@@ -882,19 +893,23 @@
         .chat-search-input {
           width: 100%;
           padding: 0.875rem 4rem 0.875rem 1.25rem;
-          border: 2px solid #e5e7eb;
+          border: 2px solid rgba(229, 231, 235, 0.7);
           border-radius: 2rem;
-          background: white;
+          background: rgba(255, 255, 255, 0.9);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
           font-size: 0.875rem;
           color: #1f2937;
-          transition: border-color 0.2s ease;
+          transition: all 0.2s ease;
           outline: none;
           will-change: border-color;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
         }
 
         .chat-search-input:focus {
-          border-color: #2563eb;
-          box-shadow: none;
+          border-color: rgba(37, 99, 235, 0.8);
+          background: rgba(255, 255, 255, 0.95);
+          box-shadow: 0 4px 25px rgba(37, 99, 235, 0.1);
         }
 
         .chat-search-input::placeholder {
@@ -948,7 +963,7 @@
           position: absolute;
           right: 0.25rem;
           top: 50%;
-          transform: translateY(-50%);
+          transform: translateY(-50%) translateZ(0);
           background: #2563eb;
           color: white;
           border: none;
@@ -960,17 +975,22 @@
           justify-content: center;
           cursor: pointer;
           transition: all 0.2s ease-in-out;
+          z-index: 35;
+          will-change: transform;
+          box-shadow: 0 2px 10px rgba(37, 99, 235, 0.2);
         }
 
         .chat-send-button:hover:not(:disabled) {
           background: #1d4ed8;
-          transform: translateY(-50%) scale(1.1);
+          transform: translateY(-50%) translateZ(0) scale(1.1);
+          box-shadow: 0 4px 15px rgba(29, 78, 216, 0.3);
         }
 
         .chat-send-button:disabled {
           background: #9ca3af;
           cursor: not-allowed;
-          transform: translateY(-50%);
+          transform: translateY(-50%) translateZ(0);
+          box-shadow: 0 2px 10px rgba(156, 163, 175, 0.2);
         }
 
         .chat-send-button.searching {
@@ -1210,6 +1230,7 @@
             width: 90%;
             padding-left: 0.5rem;
             padding-right: 0.5rem;
+            padding-bottom: 2rem; /* Use page scroll, no need for large bottom padding */
           }
 
           .chat-search-form {
@@ -1224,13 +1245,24 @@
           .chat-menu-button-inside {
             right: 2.25rem;
           }
-          
+
           .card-carousel-item {
             min-width: 12rem;
           }
-          
+
           .prose {
             font-size: 0.875rem;
+          }
+
+          /* Adjust fixed search bar for mobile */
+          .chat-search-container {
+            padding: 0.75rem 0;
+          }
+
+          .chat-send-button,
+          .search-send-button {
+            width: 2.25rem;
+            height: 2.25rem;
           }
         }
 
@@ -1266,6 +1298,30 @@
         /* Smooth scrolling for the entire page */
         html {
           scroll-behavior: smooth;
+        }
+
+        /* Minimal page scrollbar styling */
+        ::-webkit-scrollbar {
+          width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+          background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+          background: #e2e8f0;
+          border-radius: 2px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+          background: #cbd5e1;
+        }
+
+        /* Firefox minimal scrollbar */
+        * {
+          scrollbar-width: thin;
+          scrollbar-color: #e2e8f0 transparent;
         }
 
         /* Enhanced focus states for accessibility */

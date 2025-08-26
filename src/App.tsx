@@ -164,20 +164,43 @@ function App() {
   const [activeNavItem, setActiveNavItem] = useState('Home');
   const [showChatContent, setShowChatContent] = useState(false);
   const [chatSearchEntering, setChatSearchEntering] = useState(false);
+  const chatHistoryRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom when new messages are added
+  // Auto-scroll to bottom when new messages are added (using page scroll)
   useEffect(() => {
     if (currentPage === 'chat') {
+      const scrollToBottom = () => {
+        // Always use window scroll since we removed container scrolling
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: 'smooth'
+        });
+      };
+
+      // Immediate scroll for instant feedback
+      scrollToBottom();
+
+      // Additional delayed scroll to ensure DOM is fully updated
+      setTimeout(scrollToBottom, 100);
+
+      // Extra scroll for typewriter effect completion and new thoughts
+      setTimeout(scrollToBottom, 500);
+      setTimeout(scrollToBottom, 1000); // For longer typewriter content
+    }
+  }, [messages, currentPage]);
+
+  // Additional auto-scroll for loading state changes
+  useEffect(() => {
+    if (currentPage === 'chat' && isLoading) {
       const scrollToBottom = () => {
         window.scrollTo({
           top: document.body.scrollHeight,
           behavior: 'smooth'
         });
       };
-      // Small delay to ensure DOM is updated
       setTimeout(scrollToBottom, 100);
     }
-  }, [messages, currentPage]);
+  }, [isLoading, currentPage]);
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -312,6 +335,13 @@ We provide comprehensive technology solutions across multiple domains:
 - Legacy system modernization
 - Process automation
 - Digital strategy consulting`,
+        related_content: [
+          {
+            title: "Our Service Portfolio",
+            url: "https://hutechsolutions.com/services",
+            image: "https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"
+          }
+        ],
         recommendations: [
           "What industries do you serve?",
           "Tell me about your tech stack",
@@ -351,6 +381,13 @@ We have extensive experience across various industry verticals:
 - Learning management systems
 - Educational technology platforms
 - Student information systems`,
+        related_content: [
+          {
+            title: "Industry Solutions",
+            url: "https://hutechsolutions.com/industries",
+            image: "https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"
+          }
+        ],
         recommendations: [
           "What services do you provide?",
           "Tell me about your certifications",
@@ -382,6 +419,13 @@ Here are some key metrics that showcase our growth and success:
 - **24/7** Support coverage
 - **CMMI Level 3** Certified
 - **ISO 27001** Compliant`,
+        related_content: [
+          {
+            title: "Company Statistics",
+            url: "https://hutechsolutions.com/about/stats",
+            image: "https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"
+          }
+        ],
         recommendations: [
           "What certifications do you have?",
           "Tell me about your tech stack",
@@ -411,6 +455,13 @@ We maintain the highest standards through various certifications:
 - **SOC 2 Type II** Compliant
 - **GDPR** Compliant
 - **HIPAA** Ready for healthcare projects`,
+        related_content: [
+          {
+            title: "Our Certifications",
+            url: "https://hutechsolutions.com/certifications",
+            image: "https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"
+          }
+        ],
         recommendations: [
           "What is your tech stack?",
           "Tell me about your services",
@@ -450,6 +501,13 @@ We use cutting-edge technologies to deliver robust solutions:
 - TensorFlow, PyTorch
 - OpenAI GPT, Langchain
 - Scikit-learn, Pandas`,
+        related_content: [
+          {
+            title: "Technology Stack",
+            url: "https://hutechsolutions.com/technology",
+            image: "https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"
+          }
+        ],
         recommendations: [
           "What certifications do you have?",
           "What industries do you serve?",
@@ -494,6 +552,13 @@ Bengaluru, Karnataka, India`,
             url: "https://hutechsolutions.com/services.pdf"
           }
         ],
+        related_content: [
+          {
+            title: "Contact Information",
+            url: "https://hutechsolutions.com/contact",
+            image: "https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"
+          }
+        ],
         recommendations: [
           "What are your operating hours?",
           "How can I schedule a consultation?",
@@ -515,6 +580,13 @@ I'm Husqy, your AI assistant for Hutech Solutions. I can help you learn about:
 - **Industry Experience** - Sectors we serve and success stories
 
 Feel free to ask me anything about Hutech Solutions! You can also click on the suggested questions below for quick answers.`,
+      related_content: [
+        {
+          title: "About Hutech Solutions",
+          url: "https://hutechsolutions.com/about",
+          image: "https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"
+        }
+      ],
       recommendations: [
         "Who is the founder/CEO?",
         "What services do you provide?",
@@ -841,7 +913,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
                 <button
                   type="submit"
                   className="search-send-button"
-                  disabled={!inputValue.trim() || isTransitioning}
+                  disabled={(!inputValue.trim() && !isLoading) || isTransitioning}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-5 h-5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 713.27 20.876L5.999 12zm0 0h7.5" />
@@ -934,7 +1006,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
       </header>
 
       {/* Chat History Panel */}
-      <div id="chat-history" className="chat-history-container">
+      <div id="chat-history" className="chat-history-container" ref={chatHistoryRef}>
         {messages.map((message) => (
           <div key={message.id} className="mb-1">
             {message.isUser ? (
@@ -948,8 +1020,8 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
         {isLoading && <LoadingMessage />}
       </div>
 
-      {/* Chat Input Form with Menu */}
-      <div className="sticky bottom-0 bg-white py-4 z-20 border-t border-gray-200 shadow-lg">
+      {/* Chat Input Form with Menu - Now uses fixed positioning from CSS */}
+      <div className="">
         <div className={`chat-search-container ${chatSearchEntering ? 'chat-search-entering' : ''}`}>
           <form id="chat-form" className="chat-search-form" onSubmit={handleFormSubmit}>
             <div className="chat-input-wrapper" ref={menuRef}>
